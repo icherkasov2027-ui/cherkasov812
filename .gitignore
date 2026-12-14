@@ -13,3 +13,4 @@ __pycache__/
 # Настройки VS Code
 .vscode/
 .idea/.env
+.env
