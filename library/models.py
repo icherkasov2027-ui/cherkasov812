@@ -15,6 +15,7 @@ class Project(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     
     cover_image = models.ImageField(upload_to=project_cover_path, null=True, blank=True, verbose_name="Обложка проекта")
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name='projects', null=True, blank=True)
 
     def __str__(self):
         return self.title
