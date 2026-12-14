@@ -27,7 +27,7 @@ class ProjectApiIntegrationTests(APITestCase):
         Project.objects.create(title="Існуючий Проєкт", description="Тест")
         data = {"title": "Існуючий Проєкт", "description": "Спроба створити дублікат"}
         response = self.client.post('/api/projects/', data, format='json')
-        self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(response.status_code, status.HTTP_422_UNPROCESSABLE_ENTITY)
         self.assertEqual(Project.objects.count(), 1)
 
     def test_create_project_validation_error(self):
