@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 import uuid
 import os
 from django.db import models
@@ -53,3 +54,15 @@ class Comment(models.Model):
 
     def __str__(self):
         return f"Комментарий к {self.task.title}"
+
+class UserProfile(models.Model):
+    ROLE_CHOICES = [
+        ('attendee', 'Attendee'),
+        ('admin', 'Admin'),
+    ]
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='attendee')
+
+    def __str__(self):
+        return f"{self.user.email} ({self.role})"

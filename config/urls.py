@@ -6,6 +6,7 @@ from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from django.conf import settings
 from django.conf.urls.static import static
+from library.auth_views import register_user, login_user, refresh_token_view, get_me, logout_user
 
 schema_view = get_schema_view(
    openapi.Info(
@@ -24,6 +25,11 @@ urlpatterns = [
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
     path('swagger.json', schema_view.without_ui(cache_timeout=0), name='schema-json'),
+    path('api/auth/register', register_user),
+    path('api/auth/login', login_user),
+    path('api/auth/refresh', refresh_token_view),
+    path('api/auth/me', get_me),
+    path('api/auth/logout', logout_user),
 ]
 
 if settings.DEBUG:
